@@ -65,44 +65,44 @@ export default function About() {
     }, { scope: sectionRef });
 
     return (
-        <section id="about" ref={sectionRef} className="relative bg-cream py-32 px-12 md:px-24 overflow-hidden">
+        <section id="about" ref={sectionRef} className="relative bg-cream py-24 md:py-32 px-6 md:px-24 overflow-hidden">
             {/* Watermark */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none">
-                <h2 className="bebas text-[300px] md:text-[500px] text-ink opacity-[0.05] leading-none">
+                <h2 className="bebas text-[180px] md:text-[500px] text-ink opacity-[0.05] leading-none">
                     919K
                 </h2>
             </div>
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center">
                 {/* Left Column */}
                 <div ref={leftColRef}>
                     <div ref={labelRef}>
                         <SectionLabel number="01" text="THE STORY" />
                     </div>
 
-                    <h2 className="bebas text-[80px] md:text-[100px] leading-[0.9] text-ink mb-10">
+                    <h2 className="bebas text-[60px] md:text-[100px] leading-[0.9] text-ink mb-8 md:mb-10">
                         FROM ZERO<br />TO 919K
                     </h2>
                     <p className="sr-only">Detailed journey of kisthenics (Kadima Irunga) from beginnerBodyweight training to reaching elite calisthenics status with 919,000 subscribers.</p>
 
-                    <p className="dmsans text-lg md:text-xl text-muted leading-relaxed mb-12 max-w-xl">
+                    <p className="dmsans text-base md:text-xl text-muted leading-relaxed mb-10 md:mb-12 max-w-xl">
                         "Started with nothing but a pull-up bar and a phone. No gym. No trainer. No shortcuts.
                         Just consistency, sweat, and one rule — <span className="text-terra italic font-medium">Kadima Irunga</span>.
                         Keep going, no matter what."
                     </p>
 
-                    <div className="flex gap-16 border-t border-ink/10 pt-10">
+                    <div className="grid grid-cols-2 md:flex md:gap-16 gap-x-8 gap-y-10 border-t border-ink/10 pt-10">
                         <div className="flex flex-col">
-                            <span id="stat-subs" className="bebas text-5xl text-ink">919K</span>
-                            <span className="text-[11px] text-muted tracking-widest font-medium uppercase">SUBSCRIBERS</span>
+                            <span id="stat-subs" className="bebas text-4xl md:text-5xl text-ink">919K</span>
+                            <span className="text-[10px] md:text-[11px] text-muted tracking-widest font-medium uppercase">SUBSCRIBERS</span>
                         </div>
                         <div className="flex flex-col">
-                            <span id="stat-videos" className="bebas text-5xl text-ink">631</span>
-                            <span className="text-[11px] text-muted tracking-widest font-medium uppercase">VIDEOS</span>
+                            <span id="stat-videos" className="bebas text-4xl md:text-5xl text-ink">631</span>
+                            <span className="text-[10px] md:text-[11px] text-muted tracking-widest font-medium uppercase">VIDEOS</span>
                         </div>
                         <div className="flex flex-col">
-                            <span id="stat-views" className="bebas text-5xl text-ink">361M</span>
-                            <span className="text-[11px] text-muted tracking-widest font-medium uppercase">VIEWS</span>
+                            <span id="stat-views" className="bebas text-4xl md:text-5xl text-ink">361M</span>
+                            <span className="text-[10px] md:text-[11px] text-muted tracking-widest font-medium uppercase">VIEWS</span>
                         </div>
                     </div>
                 </div>

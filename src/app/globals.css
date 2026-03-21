@@ -43,3 +43,31 @@ body {
   -webkit-text-stroke: 1px currentColor;
   color: transparent;
 }
+
+@layer utilities {
+  .text-clamp-title {
+    font-size: clamp(80px, 18vw, 240px);
+  }
+
+  .text-clamp-h2 {
+    font-size: clamp(48px, 10vw, 100px);
+  }
+
+  .safe-p-top {
+    padding-top: max(2rem, env(safe-area-inset-top));
+  }
+
+  .safe-p-bottom {
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

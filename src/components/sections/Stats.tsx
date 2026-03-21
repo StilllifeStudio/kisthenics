@@ -56,44 +56,44 @@ export default function Stats() {
     }, { scope: container });
 
     return (
-        <section ref={container} className="bg-cream py-40 px-12 md:px-24 text-center border-t border-[#D0C8BC]">
-            <div className="flex flex-col items-center mb-24">
+        <section ref={container} className="bg-cream py-24 md:py-40 px-6 md:px-24 text-center border-t border-[#D0C8BC]">
+            <div className="flex flex-col items-center mb-16 md:mb-24">
                 <SectionLabel number="05" text="THE NUMBERS" />
-                <p className="dmsans text-lg text-muted max-w-md">
+                <p className="dmsans text-base md:text-lg text-muted max-w-md">
                     Built with consistency. No shortcuts. Just reps.
                 </p>
             </div>
 
-            <div ref={statsRowRef} className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0 max-w-6xl mx-auto mb-32">
+            <div ref={statsRowRef} className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-0 max-w-6xl mx-auto mb-24 md:mb-32">
                 {[
                     { label: "SUBSCRIBERS", value: "919", suffix: "K+" },
                     { label: "TOTAL VIEWS", value: "361", suffix: "M+" },
                     { label: "VIDEOS PUBLISHED", value: "631", suffix: "+" }
                 ].map((stat, i) => (
                     <div key={i} className="flex flex-1 items-center justify-center w-full">
-                        <div className="flex flex-col items-center px-12">
-                            <span className="bebas text-7xl md:text-9xl text-ink stat-num" data-target={stat.value.replace(/\D/g, '')} data-suffix={stat.suffix}>
+                        <div className="flex flex-col items-center px-4 md:px-12">
+                            <span className="bebas text-6xl md:text-9xl text-ink stat-num" data-target={stat.value.replace(/\D/g, '')} data-suffix={stat.suffix}>
                                 {stat.value}{stat.suffix}
                             </span>
-                            <span className="text-[11px] text-muted tracking-[0.3em] font-medium mt-4 uppercase">{stat.label}</span>
+                            <span className="text-[10px] md:text-[11px] text-muted tracking-[0.3em] font-medium mt-3 md:mt-4 uppercase">{stat.label}</span>
                         </div>
                         {i < 2 && <div className="hidden md:block h-16 w-px bg-[#C0B8AA]" />}
                     </div>
                 ))}
             </div>
 
-            <div className="max-w-2xl mx-auto border-t border-ink/5 pt-20">
+            <div className="max-w-2xl mx-auto border-t border-ink/5 pt-16 md:pt-20">
                 <div className="flex justify-between items-end mb-4">
-                    <span className="text-sm text-muted tracking-widest uppercase">the goal —</span>
-                    <span className="bebas text-5xl text-terra">1,000,000</span>
+                    <span className="text-xs md:text-sm text-muted tracking-widest uppercase">the goal —</span>
+                    <span className="bebas text-4xl md:text-5xl text-terra">1,000,000</span>
                 </div>
 
                 <div className="w-full h-[3px] bg-[#EAE4D6] overflow-hidden">
                     <div ref={progressBarRef} className="h-full bg-terra transition-all" />
                 </div>
 
-                <div className="flex justify-between mt-4">
-                    <span className="text-[11px] text-muted tracking-widest uppercase">919K of 1M — almost.</span>
+                <div className="flex flex-col md:flex-row justify-between mt-4 gap-2">
+                    <span className="text-[10px] md:text-[11px] text-muted tracking-widest uppercase">919K of 1M — almost.</span>
                     <span className="text-sm text-terra font-medium italic">கடிம இருங்கடா</span>
                 </div>
             </div>

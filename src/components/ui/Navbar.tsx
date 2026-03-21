@@ -91,17 +91,18 @@ export default function Navbar() {
     return (
         <header
             ref={navRef}
-            className={`fixed top-8 left-1/2 -translate-x-1/2 z-[100] transition-colors duration-500`}
+            className={`fixed top-4 md:top-8 left-1/2 -translate-x-1/2 z-[100] transition-colors duration-500 w-[95%] md:w-auto`}
         >
             <nav className={`
-                relative flex items-center p-1.5 rounded-full border transition-all duration-500 backdrop-blur-md
+                relative flex items-center p-1 rounded-full border transition-all duration-500 backdrop-blur-md
+                overflow-x-auto no-scrollbar max-w-full
                 ${isLight ? "bg-black/5 border-black/10" : "bg-white/10 border-white/20"}
             `}>
                 {/* Active Bubble Pill */}
                 <div
                     ref={bubbleRef}
                     className={`
-                        absolute top-1.5 bottom-1.5 left-0 rounded-full transition-colors duration-500
+                        absolute top-1 bottom-1 left-0 rounded-full transition-colors duration-500
                         ${isLight ? "bg-ink" : "bg-cream"}
                     `}
                 />
@@ -116,7 +117,7 @@ export default function Navbar() {
                             handleNavClick(item.id);
                         }}
                         className={`
-                            relative z-10 px-5 py-1.5 rounded-full text-[13px] font-medium tracking-widest transition-colors duration-500
+                            relative z-10 px-3 md:px-5 py-1.5 rounded-full text-[11px] md:text-[13px] font-medium tracking-[0.15em] md:tracking-widest transition-colors duration-500 whitespace-nowrap
                             ${activeId === item.id
                                 ? (isLight ? "text-cream" : "text-ink")
                                 : (isLight ? "text-ink/60 hover:text-ink" : "text-cream/60 hover:text-cream")}
