@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Navbar from "@/components/ui/Navbar";
+import Preloader from "@/components/ui/Preloader";
 
 if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
@@ -12,8 +13,11 @@ if (typeof window !== "undefined") {
 
 export default function LayoutClient({ children }: { children: React.ReactNode }) {
     const cursorRef = useRef<HTMLDivElement>(null);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        if (loading) return; // Wait for loader to finish
+
         // Scroll progress bar
         gsap.to('.scroll-progress', {
             scaleX: 1,
@@ -65,14 +69,17 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
             window.removeEventListener('mousemove', moveCursor);
             observer.disconnect();
         };
-    }, []);
+    }, [loading]);
 
     return (
         <>
-            <div className="scroll-progress" />
-            <div ref={cursorRef} className="cursor-dot hidden md:block" />
-            <Navbar />
-            <SmoothScroll>{children}</SmoothScroll>
+            <Preloader onComplete={() => setLoading(false)} />
+            <div className={`transition-opacity duration-1000 ${loading ? "opacity-0 invisible" : "opacity-100 visible"}`}>
+                <div className="scroll-progress" />
+                <div ref={cursorRef} className="cursor-dot hidden md:block" />
+                <Navbar />
+                <SmoothScroll>{children}</SmoothScroll>
+            </div>
         </>
     );
 }
