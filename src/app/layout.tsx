@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans } from "next/font/google";
 import "./globals.css";
 import LayoutClient from "@/components/ui/LayoutClient";
+import { Analytics } from '@vercel/analytics/next';
 
 const bebas = Bebas_Neue({
   weight: "400",
@@ -57,6 +58,7 @@ export default function RootLayout({
         />
         <div className="grain-overlay" />
         <LayoutClient>{children}</LayoutClient>
+        <Analytics />
       </body>
     </html>
   );
